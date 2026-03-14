@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{_layout}">
+<head><title>Sửa sản phẩm</title></head>
+<body>
+<div layout:fragment="content" class="container">
+    <h3>Sửa sản phẩm</h3>
+    <form th:action="@{/products/save}" th:object="${product}" method="post" class="w-50">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label>Tên sản phẩm:</label>
+            <input class="form-control" type="text" th:field="*{name}">
+            <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+        <div class="mb-3">
+            <label>Image URL:</label>
+            <input class="form-control" type="text" th:field="*{image}">
+        </div>
+        <div class="mb-3">
+            <label>Giá:</label>
+            <input class="form-control" type="number" th:field="*{price}">
+            <div class="text-danger" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+        <div class="mb-3">
+            <label>Danh mục:</label>
+            <select th:field="*{category}" class="form-select">
+                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-warning">Cập nhật sản phẩm</button>
+    </form>
+</div>
+</body>
+</html>
